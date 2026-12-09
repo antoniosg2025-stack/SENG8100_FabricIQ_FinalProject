@@ -1,0 +1,4 @@
+pandas
+pillow
+opencv-python-headless
+jupyter
