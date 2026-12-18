@@ -11,6 +11,7 @@
 ## Repository structure
 | File / folder | Purpose | Owner |
 |---|---|---|
+| `FabricIQ_Prototype.ipynb` | Notebook that runs the use case from input to result | Antonio Sainz |
 | `app.py` | Main Streamlit app; connects the modules | Antonio Sainz |
 | `roll_registration.py` | Roll registration and selection (CSV) | John Buni |
 | `data/fabric_rolls.csv` | Saved rolls (`roll_id,fabric_type,color`) | John Buni |
@@ -32,6 +33,12 @@ py -3.12 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
+## Run the notebook
+```
+.venv\Scripts\python.exe -m notebook FabricIQ_Prototype.ipynb
+```
+Then choose **Kernel > Restart Kernel and Run All Cells**. Change `ROLL_ID`, `FABRIC_TYPE`, `COLOR` or `IMAGE_FILE` in the *Input* cell to try another roll or image.
+
 ## Run the app
 ```
 .venv\Scripts\python.exe -m streamlit run app.py
@@ -44,7 +51,7 @@ py -3.12 -m venv .venv
 `tests/test_end_to_end.py` runs the full app with the sample images and covers: missing roll, valid roll, valid image, invalid image (blurred and too small) and replacing an image.
 
 ## Data sources
-- `data/fabric_rolls.csv` is created by the team; it starts with the header only and grows as rolls are registered.
+- `data/fabric_rolls.csv` is created by the team. It holds one example roll (`ROLL-001`, Denim, Blue) registered by the notebook, and grows as more rolls are registered.
 - The images in `sample_images/` are synthetic test images generated with AI by the team (no external photographs were used). Details, sizes and expected results are in `sample_images/JOHN_SAMPLES.md`.
 
 ## Limitations
